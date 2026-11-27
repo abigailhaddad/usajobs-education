@@ -284,7 +284,12 @@ function friendlyYoeQuote(q, cat) {
 }
 
 $(document).ready(function() {
-  fetch('data.json').then(r => r.json()).then(buildPage);
+  // data.json leaves out usajobs_url to stay under Cloudflare Pages' 25 MiB file limit;
+  // every posting's URL is this template on its control number.
+  fetch('data.json').then(r => r.json()).then(rows => {
+    rows.forEach(j => { j.usajobs_url = 'https://www.usajobs.gov/job/' + j.usajobs_control_number; });
+    buildPage(rows);
+  });
 
   // Click-to-show popover (works on touch) for badges that carry a quote
   let popover = null;

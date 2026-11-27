@@ -19,9 +19,10 @@ YOE = ROOT / "data" / "2210_yoe.parquet"
 HIST_META = ROOT / "data" / "2210_historical_metadata.parquet"
 OUT = ROOT / "site" / "data.json"
 
+# Only what site/index.html reads: data.json must stay under Cloudflare Pages' 25 MiB file limit.
+# usajobs_url, edu_patch_reason and data_source stay in the parquets.
 SITE_COLUMNS = [
-    "usajobs_control_number",
-    "usajobs_url",
+    "usajobs_control_number",  # site/index.html builds each posting's URL from this
     "position_title",
     "agency",
     "department",
@@ -30,8 +31,6 @@ SITE_COLUMNS = [
     "source_year",
     "edu_category",
     "edu_key_quote",
-    "edu_patch_reason",
-    "data_source",
     "is_public",  # True=open to public, False=restricted, None=unknown (historical scraped)
     "yoe_categories",
     "yoe_quotes",
